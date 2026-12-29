@@ -152,7 +152,7 @@ footer .org{font-family:var(--display);color:var(--sand);font-size:1.2rem;letter
   <p>Department of Computer Science and Engineering (Data Science) · DELTA, Data Oriented Thinkers’ Association</p>
 </div></footer>
 
-<script src="data.js"></script>
+<script src="/data.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -191,7 +191,7 @@ const token=new URLSearchParams(location.search).get('t');
 
 if(!DishaData.live){
   const b=$('#demoBar');b.hidden=false;
-  b.innerHTML='Demo mode: data stays in this browser. Try an invite: '+DishaData.demoLinks().map(l=>`<a href="${l.url}">${esc(l.name)}</a>`).join('')+' <a href="admin.html">Admin panel</a>';
+  b.innerHTML='Demo mode: data stays in this browser. Try an invite: '+DishaData.demoLinks().map(l=>`<a href="${l.url}">${esc(l.name)}</a>`).join('')+' <a href="/admin">Admin panel</a>';
 }
 
 (async()=>{

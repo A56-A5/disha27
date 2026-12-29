@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Signing in — DISHA ’27</title>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#050403;--ink:#0d0a06;--gold:#ffb81c;--bronze:#b98a3e;--sand:#e8d3a8;--line:rgba(185,138,62,.35);--no:#ff8a6b;
+  --display:"Poiret One","Century Gothic",sans-serif;--body:"Cormorant Garamond",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--sand);font-family:var(--body);font-size:1.2rem;line-height:1.6;
+  min-height:100vh;display:grid;place-items:center;padding:2rem}
+.wrap{max-width:44ch;text-align:center}
+h1{font-family:var(--display);font-weight:400;color:var(--gold);font-size:2.4rem;margin:0 0 1rem}
+p{margin:.5rem 0}
+.err{color:var(--no)}
+.btn{display:inline-block;font-family:var(--display);font-size:1.15rem;letter-spacing:.1em;padding:.7rem 2rem;
+  border:1px solid var(--gold);color:var(--gold);background:transparent;text-decoration:none;cursor:pointer;margin-top:1.4rem}
+.btn:hover{background:var(--gold);color:var(--black)}
+.spin{width:34px;height:34px;margin:0 auto 1.4rem;border:2px solid var(--line);border-top-color:var(--gold);
+  border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="spin" id="spin"></div>
+  <h1 id="h">Signing you in</h1>
+  <p id="m">One moment while we finish with Google.</p>
+  <a class="btn" id="a" href="/admin" hidden>Back to the admin panel</a>
+</div>
+<script src="/data.js"></script>
+<script>
+(async () => {
+  try {
+    await DishaData.handleAuthCallback();
+    location.replace('/admin');
+  } catch (e) {
+    document.getElementById('spin').hidden = true;
+    document.getElementById('h').textContent = 'Sign-in didn’t finish';
+    document.getElementById('m').className = 'err';
+    document.getElementById('m').textContent =
+      (e && e.message ? e.message + '. ' : '') +
+      'If this keeps happening, ask the team to add this site’s URL to the Supabase redirect allowlist.';
+    document.getElementById('a').hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

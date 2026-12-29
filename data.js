@@ -19,7 +19,9 @@ const EVENT = {
 const DishaData = (() => {
   const cfg = DISHA_CONFIG;
   const live = !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
-  const inviteLink = t => (cfg.siteUrl ? cfg.siteUrl.replace(/\/?$/, '/') + 'index.html' : new URL('index.html', location.href).href) + '?t=' + t;
+  const root = cfg.siteUrl ? cfg.siteUrl.replace(/\/?$/, '/')
+    : location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
+  const inviteLink = t => root + '?t=' + t;
   const rand = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
 
   /* ---------- Live (Supabase REST, no library needed) ---------- */
@@ -40,6 +42,39 @@ const DishaData = (() => {
     async signIn(email, password) {
       const s = await api('/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: cfg.supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
       sessionStorage.setItem('disha_admin', JSON.stringify({ token: s.access_token, email }));
+    },
+    signInWithGoogle() {
+      const b64 = buf => btoa(String.fromCharCode(...buf)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const verifier = b64(crypto.getRandomValues(new Uint8Array(32)));
+      sessionStorage.setItem('disha_pkce', verifier);
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)).then(challenge => {
+        location.href = cfg.supabaseUrl + '/auth/v1/authorize?provider=google'
+          + '&redirect_to=' + encodeURIComponent(root + 'auth/callback')
+          + '&code_challenge=' + b64(new Uint8Array(challenge))
+          + '&code_challenge_method=S256';
+      });
+    },
+    async handleAuthCallback() {
+      const q = new URLSearchParams(location.search);
+      const h = new URLSearchParams(location.hash.replace(/^#/, ''));
+      const err = q.get('error') || h.get('error');
+      if (err) throw new Error(q.get('error_description') || err);
+
+      let token = q.get('access_token') || h.get('access_token');
+      if (!token && q.get('code')) {
+        const s = await api('/auth/v1/token?grant_type=pkce_code', {
+          method: 'POST',
+          headers: { apikey: cfg.supabaseAnonKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ auth_code: q.get('code'), code_verifier: sessionStorage.getItem('disha_pkce') || '' })
+        });
+        token = s.access_token;
+      }
+      if (!token) throw new Error('No session returned');
+
+      const u = await api('/auth/v1/user', { headers: H(token) });
+      sessionStorage.setItem('disha_admin', JSON.stringify({ token, email: u && u.email }));
+      sessionStorage.removeItem('disha_pkce');
+      history.replaceState(null, '', root + 'admin');
     },
     signOut() { sessionStorage.removeItem('disha_admin'); },
     isSignedIn: () => !!session(),
@@ -85,7 +120,7 @@ const DishaData = (() => {
       if (d.phone) i.phone = d.phone;
       const { phone, ...rsvp } = d; i.rsvp = { ...rsvp, responded_at: new Date().toISOString() }; save(all);
     },
-    async signIn() {}, signOut() {}, isSignedIn: () => true,
+    async signIn() {}, signInWithGoogle() {}, async handleAuthCallback() {}, signOut() {}, isSignedIn: () => true,
     async listAll() { return load(); },
     async addInvitees(rows) { const all = load(); rows.forEach(r => all.push({ id: 'd' + rand().slice(0, 8), token: rand(), rsvp: null, ...r })); save(all); },
     async deleteInvitee(id) { save(load().filter(x => x.id !== id)); },
