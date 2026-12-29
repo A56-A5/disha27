@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DISHA ’27 Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#050403;--ink:#0d0a06;--ink2:#15100a;--gold:#ffb81c;--bronze:#b98a3e;--sand:#e8d3a8;--line:rgba(185,138,62,.35);--ok:#8fcf8f;--no:#ff8a6b;
+  --display:"Poiret One","Century Gothic",sans-serif;--body:"Cormorant Garamond",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--black);color:var(--sand);font-family:var(--body);font-size:1.1rem;line-height:1.5}
+h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--gold);margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+.demo{background:#2a1d05;font-size:.95rem;padding:.5rem 1rem;text-align:center;border-bottom:1px solid var(--line)}
+header{border-bottom:1px solid var(--line);padding:1rem 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header h1{font-size:1.9rem}
+.btn{font:inherit;font-family:var(--display);letter-spacing:.06em;font-size:1rem;padding:.5rem 1.1rem;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;text-decoration:none;transition:background .15s,color .15s}
+.btn:hover{background:var(--gold);color:var(--black)}
+.btn.sm{padding:.2rem .7rem;font-size:.9rem}
+.acts{display:flex;gap:.6rem;flex-wrap:wrap}
+main{padding:2rem 0 4rem}
+h2{font-size:1.6rem;margin:2.5rem 0 1rem}
+.login{max-width:380px;margin:5rem auto;padding:0 1.25rem}
+.login h1{margin-bottom:1.2rem}
+label{display:block;margin:.8rem 0 .2rem}
+input,select,textarea{width:100%;background:var(--ink);border:1px solid var(--line);color:var(--sand);font:inherit;padding:.55rem .7rem;border-radius:0}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);outline:none}
+textarea{min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:.9rem}
+.err{color:var(--no)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--ink);padding:1rem 1.1rem}
+.stat b{display:block;font-family:var(--display);font-size:2.4rem;color:var(--gold);font-weight:400;line-height:1.1}
+.stat span{color:var(--bronze);font-size:.98rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.box{border:1px solid var(--line);padding:1.1rem 1.2rem;background:var(--ink)}
+.box h3{font-size:1.25rem;margin-bottom:.8rem}
+.bar{display:grid;grid-template-columns:9.5rem 1fr 2rem;gap:.6rem;align-items:center;margin:.35rem 0;font-size:1rem}
+.bar i{display:block;height:10px;background:var(--gold);min-width:2px}
+.bar div{background:var(--ink2)}
+.bar span:last-child{text-align:right;color:var(--bronze)}
+.mini{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:.4rem 0}
+.mini span:first-child{color:var(--bronze)}
+.notes{margin:0;padding:0;list-style:none;font-size:1rem}
+.notes li{border-top:1px solid var(--line);padding:.45rem 0}.notes b{color:var(--gold);font-weight:500}
+.empty{color:var(--bronze);font-style:italic}
+
+.tools{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.tools input{max-width:260px}
+.chip{font:inherit;font-size:.95rem;padding:.25rem .9rem;border:1px solid var(--line);background:transparent;color:var(--sand);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:980px;font-size:1rem}
+th,td{padding:.6rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:var(--display);font-weight:400;color:var(--gold);background:var(--ink);position:sticky;top:0;white-space:nowrap}
+td small{display:block;color:var(--bronze);font-size:.9rem;line-height:1.3}
+.pill{display:inline-block;padding:0 .6rem;border:1px solid;font-size:.9rem}
+.pill.yes{color:var(--ok);border-color:var(--ok)}.pill.no{color:var(--no);border-color:var(--no)}.pill.wait{color:var(--bronze);border-color:var(--bronze)}
+.add p{color:var(--bronze);margin:.2rem 0 .6rem;font-size:1rem}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>Demo mode: sample data in this browser only. <a href="index.html" style="color:var(--gold)">Open the invite site</a> · <a href="#" id="reset" style="color:var(--gold)">Reset demo data</a></div>
+
+<div class="login" id="login" hidden>
+  <h1>DISHA ’27 admin</h1>
+  <form id="lf">
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+    <p class="err" id="le" hidden></p>
+    <p><button class="btn" type="submit">Sign in</button></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header><div class="wrap">
+  <h1>DISHA ’27 admin</h1>
+  <div class="acts"><button class="btn" id="csv">Export responses (CSV)</button><button class="btn" id="links">Copy invite links (CSV)</button><button class="btn" id="out">Sign out</button></div>
+</div></header>
+<main><div class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <h2>Analysis</h2>
+  <div class="grid" id="charts"></div>
+
+  <h2>Catering and access notes</h2>
+  <div class="grid" id="notes"></div>
+
+  <h2>People</h2>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search name or organisation" aria-label="Search">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="yes" aria-pressed="false">Attending</button>
+    <button class="chip" data-f="no" aria-pressed="false">Declined</button>
+    <button class="chip" data-f="wait" aria-pressed="false">Awaiting</button>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Name</th><th>Status</th><th>Guests</th><th>Food</th><th>Allergy / diet</th><th>Access</th><th>Photo consent</th><th>Responded</th><th>Invite</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+
+  <h2>Add invitees</h2>
+  <div class="box add">
+    <p>One person per line: name, email, phone, organisation, designation, category (optional). Each gets a unique invite link.</p>
+    <textarea id="paste" placeholder="Anitha Menon, anitha@example.com, 9876543210, KSUM, Director, Guest"></textarea>
+    <p><button class="btn" id="addBtn">Add invitees</button> <span id="addMsg"></span></p>
+  </div>
+</div></main>
+</div>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA=[],filter='all';
+
+if(!DishaData.live){$('#demoBar').hidden=false;$('#reset').onclick=e=>{e.preventDefault();DishaData.reset();refresh();};}
+
+async function start(){
+  if(!DishaData.isSignedIn()){$('#login').hidden=false;$('#app').hidden=true;return;}
+  $('#login').hidden=true;$('#app').hidden=false;await refresh();
+}
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#le').hidden=true;
+  try{await DishaData.signIn($('#em').value,$('#pw').value);await start();}
+  catch(err){$('#le').hidden=false;$('#le').textContent='Sign-in failed. Check your email and password.';}};
+$('#out').onclick=()=>{DishaData.signOut();location.reload();};
+
+async function refresh(){
+  try{DATA=await DishaData.listAll();}
+  catch(err){DishaData.signOut();$('#app').hidden=true;$('#login').hidden=false;$('#le').hidden=false;$('#le').textContent='Your session has ended or you don’t have admin access. Sign in again.';return;}
+  render();
+}
+const status=p=>!p.rsvp?'wait':p.rsvp.attending?'yes':'no';
+const link=p=>DishaData.inviteLink(p.token);
+const gcount=r=>r.guests||0;
+const tally=(arr)=>arr.reduce((m,k)=>(k&&(m[k]=(m[k]||0)+1),m),{});
+
+function render(){
+  const att=DATA.filter(p=>status(p)==='yes'),dec=DATA.filter(p=>status(p)==='no'),wait=DATA.filter(p=>status(p)==='wait');
+  const resp=att.length+dec.length,guests=att.reduce((s,p)=>s+gcount(p.rsvp),0);
+  const pct=DATA.length?Math.round(resp/DATA.length*100):0;
+  $('#stats').innerHTML=[['Invited',DATA.length],['Responded',resp+' ('+pct+'%)'],['Attending',att.length],['Declined',dec.length],['Awaiting',wait.length],['Expected headcount',att.length+guests]]
+    .map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+  const bars=(title,m)=>{const e=Object.entries(m).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...e.map(x=>x[1]));
+    return `<div class="box"><h3>${title}</h3>${e.length?e.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><div><i style="width:${v/mx*100}%"></i></div><span>${v}</span></div>`).join(''):'<p class="empty">No data yet</p>'}</div>`;};
+  const mini=rows=>rows.map(([l,v])=>`<div class="mini"><span>${l}</span><span>${v}</span></div>`).join('');
+  const rs=att.map(p=>p.rsvp);
+  const byCat=tally(DATA.map(p=>p.category));
+  const catResp=Object.keys(byCat).reduce((m,c)=>(m[c+' (responded)']=DATA.filter(p=>p.category===c&&status(p)!=='wait').length+' / '+byCat[c],m),{});
+  $('#charts').innerHTML=
+    bars('Food preference (attending)',tally(rs.map(r=>r.food)))+
+    bars('How they heard about DISHA',tally(rs.map(r=>r.source)))+
+    bars('Guests per attendee',tally(rs.map(r=>r.guests>=3?'3+':String(r.guests||0))))+
+    `<div class="box"><h3>Quick counts</h3>${mini([
+      ['Food allergies',rs.filter(r=>r.allergy).length],['Other dietary needs',rs.filter(r=>r.diet).length],
+      ['Accessibility needs',rs.filter(r=>r.access).length],['Photo consent given',rs.filter(r=>r.consent===true).length+' of '+rs.length],
+      ['Want future updates',rs.filter(r=>r.updates).length+' of '+rs.length],
+      ...Object.entries(byCat).map(([c,n])=>[c+' responded',DATA.filter(p=>p.category===c&&status(p)!=='wait').length+' of '+n])])}</div>`;
+
+  const list=(fn)=>{const x=att.filter(p=>fn(p.rsvp)).map(p=>`<li><b>${esc(p.name)}</b> ${fn(p.rsvp)}</li>`);return x.length?`<ul class="notes">${x.join('')}</ul>`:'<p class="empty">None</p>';};
+  $('#notes').innerHTML=
+    `<div class="box"><h3>Allergies and diets</h3>${list(r=>[r.allergy&&'Allergy: '+esc(r.allergy),r.diet&&'Diet: '+esc(r.diet)].filter(Boolean).join('. '))}</div>`+
+    `<div class="box"><h3>Accessibility</h3>${list(r=>r.access&&esc(r.access))}</div>`+
+    `<div class="box"><h3>Messages for the team</h3>${list(r=>r.notes&&esc(r.notes))}</div>`;
+
+  renderRows();
+}
+
+function renderRows(){
+  const q=$('#q').value.toLowerCase();
+  const rows=DATA.filter(p=>(filter==='all'||status(p)===filter)&&(p.name+' '+(p.org||'')).toLowerCase().includes(q));
+  $('#rows').innerHTML=rows.length?rows.map(p=>{const r=p.rsvp,s=status(p);
+    return `<tr><td>${esc(p.name)}<small>${esc([p.designation,p.org].filter(Boolean).join(', '))}</small><small>${esc([p.email,p.phone].filter(Boolean).join(' · '))}</small></td>
+    <td><span class="pill ${s}">${{yes:'Attending',no:'Declined',wait:'Awaiting'}[s]}</span></td>
+    <td>${s==='yes'?(r.guests>=3?'3+':r.guests||0):'-'}</td><td>${esc(r?.food||'-')}</td>
+    <td>${esc([r?.allergy&&'Allergy: '+r.allergy,r?.diet].filter(Boolean).join('; ')||'-')}</td>
+    <td>${esc(r?.access||'-')}</td><td>${r&&r.consent!=null?(r.consent?'Yes':'No'):'-'}</td>
+    <td>${r?.responded_at?new Date(r.responded_at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}):'-'}${r?.notes?`<small>${esc(r.notes)}</small>`:''}</td>
+    <td><button class="btn sm" data-copy="${esc(p.token)}">Copy link</button></td></tr>`}).join('')
+    :'<tr><td colspan="9" class="empty">No one matches.</td></tr>';
+}
+$('#q').oninput=renderRows;
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderRows();});
+$('#rows').onclick=async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+  const u=DishaData.inviteLink(b.dataset.copy);try{await navigator.clipboard.writeText(u);}catch(_){prompt('Copy this link',u);}
+  b.textContent='Copied';setTimeout(()=>b.textContent='Copy link',1200);};
+
+const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function download(name,rows){const blob=new Blob([rows.map(r=>r.map(csvCell).join(',')).join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();}
+$('#csv').onclick=()=>download('disha27-responses.csv',[['Name','Email','Phone','Organisation','Designation','Category','Status','Guests','Food','Allergy','Diet','Access','Updates','Source','Photo consent','Notes','Responded at']]
+  .concat(DATA.map(p=>{const r=p.rsvp||{};return [p.name,p.email,p.phone,p.org,p.designation,p.category,{yes:'Attending',no:'Declined',wait:'Awaiting'}[status(p)],r.guests,r.food,r.allergy,r.diet,r.access,r.updates,r.source,r.consent,r.notes,r.responded_at];})));
+$('#links').onclick=()=>download('disha27-invite-links.csv',[['Name','Email','Invite link']].concat(DATA.map(p=>[p.name,p.email,link(p)])));
+
+$('#addBtn').onclick=async()=>{
+  const rows=$('#paste').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const c=l.split(',').map(x=>x.trim());return {name:c[0],email:c[1]||null,phone:c[2]||null,org:c[3]||null,designation:c[4]||null,category:c[5]||null};}).filter(r=>r.name);
+  if(!rows.length){$('#addMsg').textContent='Nothing to add.';return;}
+  try{await DishaData.addInvitees(rows);$('#paste').value='';$('#addMsg').textContent='Added '+rows.length+'.';await refresh();}
+  catch(err){$('#addMsg').textContent='Could not add invitees.';}
+};
+start();
+</script>
+</body>
+</html>

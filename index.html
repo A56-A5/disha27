@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DISHA ’27 Awards — Women in Excellence</title>
+<meta name="description" content="DISHA ’27 Awards, presented by the Department of Computer Science and Engineering (Data Science), Christ College of Engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--black:#050403;--ink:#0d0a06;--gold:#ffb81c;--bronze:#b98a3e;--sand:#e8d3a8;--line:rgba(185,138,62,.35);
+  --display:"Poiret One","Josefin Sans","Century Gothic",sans-serif;--body:"Cormorant Garamond",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--black);color:var(--sand);font-family:var(--body);font-size:1.2rem;line-height:1.65}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;color:var(--gold);line-height:1.05}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.5rem}
+section{padding:5rem 0}
+.demo{background:#2a1d05;color:var(--sand);font-size:.95rem;padding:.5rem 1rem;text-align:center;border-bottom:1px solid var(--line)}
+.demo a{margin:0 .4rem;white-space:nowrap}
+
+header.top{position:sticky;top:0;z-index:5;background:rgba(5,4,3,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:.8rem;padding-bottom:.8rem}
+.mark{font-family:var(--display);font-size:1.5rem;color:var(--gold);text-decoration:none}
+nav{display:flex;gap:1.6rem;font-size:1rem;letter-spacing:.08em}
+nav a{color:var(--sand);text-decoration:none}nav a:hover{color:var(--gold)}
+
+.hero{position:relative;text-align:center;padding:4.5rem 0 5.5rem;overflow:hidden;background:radial-gradient(ellipse 38% 75% at 50% 0,rgba(255,184,28,.22),transparent 70%)}
+.hero svg.ribbon{position:absolute;left:50%;top:5rem;transform:translateX(-50%);width:min(520px,90vw);opacity:.45;pointer-events:none}
+.hero .wrap{position:relative}
+.presents{font-family:var(--display);font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:10rem}
+.hero h1{font-size:clamp(4.5rem,17vw,9.5rem)}
+.awards{font-family:var(--display);font-size:clamp(2rem,7vw,3.4rem);color:transparent;-webkit-text-stroke:1px var(--sand);margin-top:.2rem}
+.tag{max-width:34ch;margin:2rem auto 2.4rem;font-size:1.3rem;color:var(--bronze)}
+.greet{font-family:var(--display);font-size:clamp(1.5rem,4vw,2.2rem);color:var(--sand);margin:2rem 0 .3rem}
+.btn{display:inline-block;font-family:var(--display);font-size:1.25rem;letter-spacing:.1em;padding:.85rem 2.4rem;border:1px solid var(--gold);color:var(--gold);background:transparent;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--gold);color:var(--black)}
+.btn.solid{background:var(--gold);color:var(--black)}.btn.solid:hover{background:transparent;color:var(--gold)}
+.btn[disabled]{opacity:.5;cursor:wait}
+
+.about .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:start}
+.about h2,.sec h2{font-size:clamp(2.4rem,6vw,3.6rem)}
+.about p{font-size:1.4rem;max-width:36ch;margin:0}
+.facts{list-style:none;margin:1.8rem 0 0;padding:0;font-size:1.1rem}
+.facts li{padding:.6rem 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.facts span:first-child{color:var(--bronze)}.facts span:last-child{text-align:right}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+
+.sec h2,.sec .sub{text-align:center}
+.sub{color:var(--bronze);margin:.6rem 0 3rem}
+.alt{background:var(--ink);border-block:1px solid var(--line)}
+
+/* schedule */
+.flow{list-style:none;margin:0 auto;padding:0;max-width:720px;position:relative}
+.flow::before{content:"";position:absolute;left:6.4rem;top:.5rem;bottom:.5rem;width:1px;background:var(--line)}
+.flow li{display:grid;grid-template-columns:5.2rem 1fr;gap:2.4rem;padding:.75rem 0;position:relative}
+.flow li::before{content:"";position:absolute;left:6.4rem;top:1.3rem;width:8px;height:8px;margin-left:-4px;background:var(--bronze);transform:rotate(45deg)}
+.flow li.award::before{background:var(--gold);width:11px;height:11px;margin-left:-5px;top:1.2rem}
+.flow time{font-family:var(--display);font-size:1.15rem;color:var(--bronze);text-align:right}
+.flow li.award time{color:var(--gold)}
+.flow h3{font-size:1.4rem;color:var(--sand)}.flow li.award h3{color:var(--gold)}
+.flow p{margin:.1rem 0 0;color:var(--bronze);font-size:1.05rem;line-height:1.45}
+@media(max-width:520px){.flow::before{left:4.6rem}.flow li{grid-template-columns:3.4rem 1fr;gap:2.2rem}.flow li::before{left:4.6rem}.flow time{font-size:1rem}}
+
+/* rsvp */
+.card{max-width:680px;margin:0 auto}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 2rem;padding:1.6rem 0 0}
+legend{font-family:var(--display);font-size:1.7rem;color:var(--gold);padding:0;float:left;width:100%;margin-bottom:1.2rem}
+fieldset>*:not(legend){clear:both}
+.field{margin-bottom:1.4rem}
+label,.q{display:block;font-size:1.1rem;margin-bottom:.4rem;color:var(--sand)}
+.req{color:var(--gold)}.hint{color:var(--bronze);font-size:.95rem}
+input[type=text],input[type=tel],select,textarea{width:100%;background:var(--ink);border:1px solid var(--line);color:var(--sand);font:inherit;padding:.7rem .9rem;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 1px var(--gold)}
+textarea{min-height:100px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:.6rem}
+.opts label{margin:0;position:relative}
+.opts input{position:absolute;opacity:0}
+.opts span{display:inline-block;padding:.5rem 1.2rem;border:1px solid var(--line);cursor:pointer;transition:background .15s,color .15s}
+.opts span:hover{border-color:var(--gold)}
+.opts input:checked+span{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.opts input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.big .opts span{font-size:1.3rem;padding:.8rem 1.8rem}
+.reveal{margin-top:.8rem}
+.err{color:#ff8a6b;font-size:.95rem;margin:.4rem 0 0}
+.submit{text-align:center;margin-top:2rem}
+.panel{max-width:680px;margin:0 auto;text-align:center}
+.panel h3{font-size:2.4rem;margin-bottom:.8rem}
+.panel p{margin:.4rem auto;max-width:46ch}
+.details{margin:2rem 0;text-align:left}
+iframe{width:100%;height:280px;border:1px solid var(--line);filter:grayscale(.7) brightness(.8);margin-top:1rem}
+.row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
+.public{text-align:center;max-width:46ch;margin:0 auto;color:var(--bronze)}
+footer{border-top:1px solid var(--line);padding:3rem 0;text-align:center;color:var(--bronze);font-size:1rem}
+footer .org{font-family:var(--display);color:var(--sand);font-size:1.2rem;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden></div>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top">DISHA ’27</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#schedule">Schedule</a><a href="#rsvp">RSVP</a></nav>
+</div></header>
+
+<main id="top">
+  <div class="hero">
+    <svg class="ribbon" viewBox="0 0 400 420" fill="none" stroke="#ffb81c" stroke-width="1.4" aria-hidden="true"><path d="M150 170c-30 40 0 90 40 95M190 265c40 40 120 10 150-30M110 330c60-70 160-60 240-20M95 400c70-60 170-90 270-30M215 70c-35 5-60 40-55 80 25-20 60-25 95-10 10-40-10-75-40-70z"/></svg>
+    <div class="wrap">
+      <p class="presents">The Department of Computer Science and Engineering (Data Science) presents</p>
+      <h1>DISHA’27</h1>
+      <div class="awards" aria-label="Awards">AWARDS</div>
+      <p class="greet" id="greet" hidden></p>
+      <p class="tag">Celebrating exceptional women whose achievements, leadership and contributions continue to shape society and inspire future generations.</p>
+      <a class="btn solid" id="heroCta" href="#schedule">See the schedule</a>
+    </div>
+  </div>
+
+  <section class="about" id="about"><div class="wrap">
+    <div>
+      <h2>Women in Excellence</h2>
+      <ul class="facts">
+        <li><span>Date</span><span id="fDate"></span></li>
+        <li><span>Venue</span><span id="fVenue"></span></li>
+        <li><span>Doors open</span><span id="fDoors"></span></li>
+        <li><span>Program</span><span id="fStart"></span></li>
+        <li><span>Entry</span><span>By invitation, RSVP required</span></li>
+      </ul>
+    </div>
+    <p>DISHA ’27 honours women whose work has moved their fields, their communities and the people who follow them. One morning to recognise leadership, hear their stories and carry them forward.</p>
+  </div></section>
+
+  <section class="sec alt" id="schedule"><div class="wrap">
+    <h2>Schedule</h2>
+    <p class="sub">Doors open at 9:15 AM. The program begins sharp at 9:30 AM and closes at 1:31 PM.</p>
+    <ol class="flow" id="flow"></ol>
+  </div></section>
+
+  <section class="sec" id="rsvp"><div class="wrap">
+    <h2>RSVP</h2>
+    <div id="rsvpBody"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="org">Christ College of Engineering (Autonomous)</p>
+  <p>Department of Computer Science and Engineering (Data Science) · DELTA, Data Oriented Thinkers’ Association</p>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mapsUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(EVENT.mapQuery);
+
+$('#fDate').textContent=EVENT.date;$('#fVenue').textContent='Christ College of Engineering';
+$('#fDoors').textContent=EVENT.doorsOpen;$('#fStart').textContent=EVENT.start;
+
+// [time, title, note, kind]
+const SCHEDULE=[
+ ['9:30 AM','Rangapooja','Traditional opening'],
+ ['9:36 AM','Department video'],
+ ['9:42 AM','Guests arrive on stage'],
+ ['9:45 AM','Welcome speech','Head of Department'],
+ ['9:49 AM','Presidential address','John Achan'],
+ ['9:55 AM','Introducing the District Collector','Video'],
+ ['10:00 AM','Inaugural address','District Collector'],
+ ['10:06 AM','Inauguration','Ceremonial lamp lighting'],
+ ['10:16 AM','Introducing the CEO of Kerala Startup Mission','Video'],
+ ['10:21 AM','Keynote address','CEO, Kerala Startup Mission'],
+ ['10:31 AM','Hacknsky nominee announcement','Felicitation and interaction with the KSUM CEO'],
+ ['10:51 AM','Disha Award','Special recognition','award'],
+ ['10:57 AM','Awards: first and second awardees','Citation, trophy, acceptance speech and photographs','award'],
+ ['11:47 AM','Duet performance'],
+ ['11:54 AM','Awards: third and fourth awardees','Citation, trophy, acceptance speech and photographs','award'],
+ ['12:44 PM','Music performance'],
+ ['12:51 PM','Award: fifth awardee','Citation, trophy, acceptance speech and photographs','award'],
+ ['1:16 PM','Dance performances'],
+ ['1:26 PM','Vote of thanks','Savitha Miss'],
+ ['1:31 PM','Close']
+];
+$('#flow').innerHTML=SCHEDULE.map(([t,h,n,k])=>`<li class="${k||''}"><time>${t}</time><div><h3>${esc(h)}</h3>${n?`<p>${esc(n)}</p>`:''}</div></li>`).join('');
+
+const body=$('#rsvpBody');
+const token=new URLSearchParams(location.search).get('t');
+
+if(!DishaData.live){
+  const b=$('#demoBar');b.hidden=false;
+  b.innerHTML='Demo mode: data stays in this browser. Try an invite: '+DishaData.demoLinks().map(l=>`<a href="${l.url}">${esc(l.name)}</a>`).join('')+' <a href="admin.html">Admin panel</a>';
+}
+
+(async()=>{
+  if(!token){body.innerHTML='<p class="public">RSVP is by personal invitation. Please use the link sent to you by the organising team.</p>';return;}
+  let inv=null;try{inv=await DishaData.getInvite(token)}catch(e){}
+  if(!inv){body.innerHTML='<p class="public">This invitation link isn’t valid. Please check the link you received, or contact the organising team.</p>';return;}
+  const first=inv.name.replace(/^(Dr\.?|Prof\.?|Ms\.?|Mrs\.?)\s+/i,'').split(' ')[0];
+  const g=$('#greet');g.hidden=false;g.textContent='Dear '+inv.name+', you are invited.';
+  const cta=$('#heroCta');cta.textContent='Respond to your invitation';cta.href='#rsvp';
+  buildRsvp(inv,first);
+})();
+
+function buildRsvp(inv,first){
+  body.innerHTML=`
+  <p class="sub" id="rsvpSub">${esc(inv.name)}${inv.org?', '+esc(inv.org):''}. Please confirm your participation.</p>
+  <form id="f" class="card" novalidate>
+    <div class="field big"><span class="q">Will you attend DISHA ’27? <span class="req">*</span></span>
+      <div class="opts"><label><input type="radio" name="attend" value="yes"><span>Yes, I’ll be attending</span></label><label><input type="radio" name="attend" value="no"><span>Unable to attend</span></label></div>
+      <p class="err" id="eAttend" hidden>Choose one to continue.</p></div>
+
+    <div id="yes" hidden>
+      <fieldset><legend>Attendance</legend>
+        <div class="field"><label for="phone">Contact number</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><span class="q">Accompanying guests <span class="hint">(if permitted)</span></span><div class="opts" id="guests"></div></div>
+      </fieldset>
+      <fieldset><legend>Food preferences</legend>
+        <div class="field"><span class="q">Food preference <span class="req">*</span></span>
+          <div class="opts" id="food"></div><p class="err" id="eFood" hidden>Choose a food preference.</p></div>
+        <div class="field"><span class="q">Any food allergies?</span><div class="opts" id="allergy"></div>
+          <div class="reveal" id="allergyBox" hidden><label for="allergyText">Please specify</label><input id="allergyText" type="text"></div></div>
+        <div class="field"><label for="diet">Other dietary requirements</label><input id="diet" type="text"></div>
+      </fieldset>
+      <fieldset><legend>Event preferences</legend>
+        <div class="field"><span class="q">Any accessibility or special assistance needs? <span class="hint">(optional)</span></span><div class="opts" id="access"></div>
+          <div class="reveal" id="accessBox" hidden><label for="accessText">Please specify</label><input id="accessText" type="text"></div></div>
+        <div class="field"><span class="q">Would you like updates about upcoming DISHA events?</span><div class="opts" id="updates"></div></div>
+        <div class="field"><label for="source">How did you hear about DISHA ’27?</label>
+          <select id="source"><option>Email invitation</option><option>Social media</option><option>Through an organisation</option><option>Personal invitation</option><option>Other</option></select></div>
+      </fieldset>
+    </div>
+
+    <div id="rest" hidden>
+      <fieldset><legend>Additional information</legend>
+        <div class="field"><label for="notes">Anything else the organising team should know?</label><textarea id="notes"></textarea></div>
+        <div class="field" id="consentWrap"><span class="q">May we use event photographs and videos for promotion?</span><div class="opts" id="consent"></div></div>
+      </fieldset>
+      <div class="submit"><button class="btn solid" type="submit" id="send">Send my response</button><p class="err" id="eSend" hidden></p></div>
+    </div>
+  </form>
+  <div class="panel" id="done" hidden></div>`;
+
+  const opts=(id,name,list,def)=>$('#'+id).innerHTML=list.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}" ${v===def?'checked':''}><span>${l}</span></label>`).join('');
+  opts('guests','guests',[['0','0'],['1','1'],['2','2'],['3','3+']],'0');
+  opts('food','food',['Vegetarian','Non-vegetarian','Vegan','Jain'].map(x=>[x,x]));
+  opts('allergy','allergy',[['no','No'],['yes','Yes']],'no');
+  opts('access','access',[['no','No'],['yes','Yes']],'no');
+  opts('updates','updates',[['yes','Yes'],['no','No']],'yes');
+  opts('consent','consent',[['yes','Yes, I consent'],['no','No, I do not consent']],'yes');
+
+  const f=$('#f'),val=n=>(f.querySelector(`input[name="${n}"]:checked`)||{}).value;
+  const sync=()=>{const a=val('attend');$('#yes').hidden=a!=='yes';$('#rest').hidden=!a;
+    $('#allergyBox').hidden=val('allergy')!=='yes';$('#accessBox').hidden=val('access')!=='yes';
+    $('#send').textContent=a==='no'?'Send my response':'Confirm my attendance';$('#consentWrap').hidden=a==='no';};
+  f.addEventListener('change',sync);
+  $('#phone').value=inv.phone||'';
+
+  const r=inv.rsvp;
+  if(r){prefill(r);showDone(r,false);}
+
+  function prefill(r){
+    const set=(n,v)=>{const el=f.querySelector(`input[name="${n}"][value="${v}"]`);if(el)el.checked=true;};
+    set('attend',r.attending?'yes':'no');set('guests',r.guests||0);if(r.food)set('food',r.food);
+    set('allergy',r.allergy?'yes':'no');$('#allergyText').value=r.allergy||'';
+    set('access',r.access?'yes':'no');$('#accessText').value=r.access||'';
+    $('#diet').value=r.diet||'';set('updates',r.updates===false?'no':'yes');set('consent',r.consent===false?'no':'yes');
+    if(r.source)$('#source').value=r.source;$('#notes').value=r.notes||'';sync();
+  }
+
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const a=val('attend'),yes=a==='yes';
+    $('#eAttend').hidden=!!a;if(!a){$('#eAttend').scrollIntoView({block:'center'});return;}
+    $('#eFood').hidden=!(yes&&!val('food'));if(yes&&!val('food')){$('#eFood').scrollIntoView({block:'center'});return;}
+    const d={attending:yes,guests:yes?+val('guests'):0,food:yes?val('food'):null,
+      allergy:yes&&val('allergy')==='yes'?($('#allergyText').value.trim()||'Yes (unspecified)'):null,
+      diet:yes?$('#diet').value.trim()||null:null,
+      access:yes&&val('access')==='yes'?($('#accessText').value.trim()||'Yes (unspecified)'):null,
+      updates:yes?val('updates')==='yes':false,source:yes?$('#source').value:null,
+      notes:$('#notes').value.trim()||null,consent:yes?val('consent')==='yes':null,phone:yes?$('#phone').value.trim()||null:null};
+    const b=$('#send');b.disabled=true;$('#eSend').hidden=true;
+    try{await DishaData.submitRsvp(token,d);showDone(d,true);}
+    catch(err){$('#eSend').hidden=false;$('#eSend').textContent='We couldn’t save your response. Check your connection and try again.';}
+    b.disabled=false;
+  });
+
+  function showDone(r,scroll){
+    f.hidden=true;const d=$('#done');d.hidden=false;$('#rsvpSub').hidden=true;
+    d.innerHTML=r.attending?`
+      <h3>You’re confirmed, ${esc(first)}</h3>
+      <p>Thank you for being a part of DISHA ’27. Your presence makes this celebration of women’s excellence, leadership and achievements even more meaningful.</p>
+      <ul class="facts details">
+        <li><span>Date</span><span>${esc(EVENT.date)}</span></li>
+        <li><span>Doors open</span><span>${esc(EVENT.doorsOpen)}, please be seated by ${esc(EVENT.start)}</span></li>
+        <li><span>Venue</span><span>${esc(EVENT.venue)}</span></li>
+        <li><span>Guests with you</span><span>${r.guests>=3?'3+':r.guests}</span></li>
+        <li><span>Food</span><span>${esc(r.food)}</span></li>
+      </ul>
+      <iframe title="Map to the college" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(EVENT.mapQuery)}&output=embed"></iframe>
+      <div class="row"><a class="btn solid" href="${mapsUrl}" target="_blank" rel="noopener">Get directions</a><a class="btn" href="#schedule">See the schedule</a><button class="btn" id="chg">Change my response</button></div>`
+    :`<h3>We’ll miss you, ${esc(first)}</h3>
+      <p>Thank you for letting us know. We hope to welcome you at a future DISHA event.</p>
+      <div class="row"><button class="btn" id="chg">Change my response</button></div>`;
+    $('#chg').onclick=()=>{d.hidden=true;f.hidden=false;$('#rsvpSub').hidden=false;$('#rsvp').scrollIntoView();};
+    if(scroll)$('#rsvp').scrollIntoView();
+  }
+}
+</script>
+</body>
+</html>
