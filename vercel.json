@@ -2,6 +2,6 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/invite/(.*)", "destination": "/invite/index.html" }
+    { "source": "/invite/(.*)", "destination": "/invite" }
   ]
 }
