@@ -43,8 +43,8 @@ p{margin:.5rem 0}
     document.getElementById('h').textContent = 'Sign-in didn’t finish';
     document.getElementById('m').className = 'err';
     document.getElementById('m').textContent =
-      (e && e.message ? e.message + '. ' : '') +
-      'If this keeps happening, ask the team to add this site’s URL to the Supabase redirect allowlist.';
+      (e && e.message ? e.message + ' ' : '') +
+      'Start the sign-in again from the admin page.';
     document.getElementById('a').hidden = false;
   }
 })();

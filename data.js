@@ -62,7 +62,7 @@ const DishaData = (() => {
 
       let token = q.get('access_token') || h.get('access_token');
       if (!token && q.get('code')) {
-        const s = await api('/auth/v1/token?grant_type=pkce_code', {
+        const s = await api('/auth/v1/token?grant_type=pkce', {
           method: 'POST',
           headers: { apikey: cfg.supabaseAnonKey, 'Content-Type': 'application/json' },
           body: JSON.stringify({ auth_code: q.get('code'), code_verifier: sessionStorage.getItem('disha_pkce') || '' })
