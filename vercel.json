@@ -2,6 +2,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/invite/:token", "destination": "/invite/index.html" }
+    { "source": "/ping", "destination": "/about" },
+    { "source": "/invite/:token", "destination": "/invite/index.html" },
+    { "source": "/legacy/(.*)", "destination": "/schedule" }
   ]
 }
