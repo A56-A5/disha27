@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DISHA ’27 Awards — Women in Excellence</title>
+<title>DISHA ’27 Awards · Women in Excellence</title>
 <meta name="description" content="DISHA ’27 Awards, presented by the Department of Computer Science and Engineering (Data Science), Christ College of Engineering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,7 @@ footer .org{font-family:var(--display);color:var(--sand);font-size:1.2rem;letter
 
 <header class="top"><div class="wrap">
   <a class="mark" href="#top">DISHA ’27</a>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#schedule">Schedule</a><a href="#rsvp">RSVP</a></nav>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#schedule">Schedule</a><a href="#rsvp" id="navRsvp" hidden>RSVP</a></nav>
 </div></header>
 
 <main id="top">
@@ -129,7 +129,7 @@ footer .org{font-family:var(--display);color:var(--sand);font-size:1.2rem;letter
         <li><span>Venue</span><span id="fVenue"></span></li>
         <li><span>Doors open</span><span id="fDoors"></span></li>
         <li><span>Program</span><span id="fStart"></span></li>
-        <li><span>Entry</span><span>By invitation, RSVP required</span></li>
+        <li><span>Entry</span><span>By invitation only</span></li>
       </ul>
     </div>
     <p>DISHA ’27 honours women whose work has moved their fields, their communities and the people who follow them. One morning to recognise leadership, hear their stories and carry them forward.</p>
@@ -141,8 +141,8 @@ footer .org{font-family:var(--display);color:var(--sand);font-size:1.2rem;letter
     <ol class="flow" id="flow"></ol>
   </div></section>
 
-  <section class="sec" id="rsvp"><div class="wrap">
-    <h2>RSVP</h2>
+  <section class="sec" id="rsvp" hidden><div class="wrap">
+    <h2 id="rsvpHead">RSVP</h2>
     <div id="rsvpBody"></div>
   </div></section>
 </main>
@@ -194,13 +194,17 @@ if(!DishaData.live){
   b.innerHTML='Demo mode: data stays in this browser. Try an invite: '+DishaData.demoLinks().map(l=>`<a href="${l.url}">${esc(l.name)}</a>`).join('')+' <a href="/admin">Admin panel</a>';
 }
 
+const openRsvp=()=>{$('#rsvp').hidden=false;};
+
 (async()=>{
-  if(!token){body.innerHTML='<p class="public">RSVP is by personal invitation. Please use the link sent to you by the organising team.</p>';return;}
+  if(!token)return;
   let inv=null;try{inv=await DishaData.getInvite(token)}catch(e){}
-  if(!inv){body.innerHTML='<p class="public">This invitation link isn’t valid. Please check the link you received, or contact the organising team.</p>';return;}
+  if(!inv){openRsvp();$('#rsvpHead').textContent='Invitation';
+    body.innerHTML='<p class="public">This invitation link isn’t valid. Please check the link you received, or contact the organising team.</p>';return;}
   const first=inv.name.replace(/^(Dr\.?|Prof\.?|Ms\.?|Mrs\.?)\s+/i,'').split(' ')[0];
   const g=$('#greet');g.hidden=false;g.textContent='Dear '+inv.name+', you are invited.';
   const cta=$('#heroCta');cta.textContent='Respond to your invitation';cta.href='#rsvp';
+  openRsvp();$('#navRsvp').hidden=false;
   buildRsvp(inv,first);
 })();
 
