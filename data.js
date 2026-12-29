@@ -2,9 +2,9 @@
    Demo mode (default): everything lives in this browser's localStorage.
    Live mode: fill in the two Supabase values below and run supabase.sql. */
 const DISHA_CONFIG = {
-  supabaseUrl: '',        // e.g. https://abcd1234.supabase.co
-  supabaseAnonKey: '',    // the project's public "anon" key
-  siteUrl: ''             // e.g. https://disha27.example.com/  (used to build invite links)
+  supabaseUrl: 'https://pvpuvrimtpzbzobexhun.supabase.co',
+  supabaseAnonKey: 'sb_publishable_AShSwfzZZAWKFGebF96aYw_VwU0P_Oh',
+  siteUrl: 'https://disha27.vercel.app/'
 };
 
 const EVENT = {
