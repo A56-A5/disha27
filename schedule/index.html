@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule · DISHA ’27 Awards</title>
+<meta name="description" content="Run of show for DISHA ’27 Awards. Doors open 9:15 AM, program begins 9:30 AM and closes 1:31 PM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="/">DISHA ’27</a>
+  <nav aria-label="Main"><a href="/about">About</a><a href="/schedule" aria-current="page">Schedule</a></nav>
+</div></header>
+
+<main>
+  <div class="pagehead">
+    <div class="wrap">
+      <h1>Schedule</h1>
+      <p class="sub">Doors open at 9:15 AM. The program begins sharp at 9:30 AM and closes at 1:31 PM.</p>
+    </div>
+  </div>
+
+  <section class="sec alt"><div class="wrap">
+    <ol class="flow" id="flow"></ol>
+    <div class="row"><a class="btn" href="/">Home</a><a class="btn" href="/about">About DISHA ’27</a></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="org">Christ College of Engineering (Autonomous)</p>
+  <p>Department of Computer Science and Engineering (Data Science) · DELTA, Data Oriented Thinkers’ Association</p>
+</div></footer>
+
+<script src="/data.js"></script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SCHEDULE=[
+ ['9:30 AM','Rangapooja','Traditional opening'],
+ ['9:36 AM','Department video'],
+ ['9:42 AM','Guests arrive on stage'],
+ ['9:45 AM','Welcome speech','Head of Department'],
+ ['9:49 AM','Presidential address','John Achan'],
+ ['9:55 AM','Introducing the District Collector','Video'],
+ ['10:00 AM','Inaugural address','District Collector'],
+ ['10:06 AM','Inauguration','Ceremonial lamp lighting'],
+ ['10:16 AM','Introducing the CEO of Kerala Startup Mission','Video'],
+ ['10:21 AM','Keynote address','CEO, Kerala Startup Mission'],
+ ['10:31 AM','Hacknsky nominee announcement','Felicitation and interaction with the KSUM CEO'],
+ ['10:51 AM','Disha Award','Special recognition','award'],
+ ['10:57 AM','Awards: first and second awardees','Citation, trophy, acceptance speech and photographs','award'],
+ ['11:47 AM','Duet performance'],
+ ['11:54 AM','Awards: third and fourth awardees','Citation, trophy, acceptance speech and photographs','award'],
+ ['12:44 PM','Music performance'],
+ ['12:51 PM','Award: fifth awardee','Citation, trophy, acceptance speech and photographs','award'],
+ ['1:16 PM','Dance performances'],
+ ['1:26 PM','Vote of thanks','Savitha Miss'],
+ ['1:31 PM','Close']
+];
+document.getElementById('flow').innerHTML=SCHEDULE.map(([t,h,n,k])=>
+  `<li class="${k||''}"><time>${t}</time><div><h3>${esc(h)}</h3>${n?`<p>${esc(n)}</p>`:''}</div></li>`).join('');
+</script>
+</body>
+</html>

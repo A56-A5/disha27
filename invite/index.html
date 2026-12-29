@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your invitation · DISHA ’27 Awards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="demo" id="demoBar" hidden></div>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="/">DISHA ’27</a>
+  <nav aria-label="Main"><a href="/about">About</a><a href="/schedule">Schedule</a></nav>
+</div></header>
+
+<main>
+  <div class="pagehead">
+    <div class="wrap">
+      <p class="presents">DISHA ’27 Awards</p>
+      <h1 id="rsvpHead">Your invitation</h1>
+      <p class="greet" id="greet" hidden></p>
+    </div>
+  </div>
+
+  <section class="sec alt"><div class="wrap">
+    <div id="rsvpBody"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="org">Christ College of Engineering (Autonomous)</p>
+  <p>Department of Computer Science and Engineering (Data Science) · DELTA, Data Oriented Thinkers’ Association</p>
+</div></footer>
+
+<script src="/data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mapsUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(EVENT.mapQuery);
+const body=$('#rsvpBody');
+const token=DishaData.inviteToken();
+
+if(!DishaData.live){
+  const b=$('#demoBar');b.hidden=false;
+  b.innerHTML='Demo mode: data stays in this browser. <a href="/">Open the invite site</a> · <a href="/admin">Admin panel</a>';
+}
+
+const invalid=()=>{
+  $('#rsvpHead').textContent='Invitation';
+  body.innerHTML='<p class="public">This invitation link isn’t valid. Please check the link you received, or contact the organising team.</p>';
+};
+
+(async()=>{
+  if(!token){invalid();return;}
+  let inv=null;try{inv=await DishaData.getInvite(token)}catch(e){}
+  if(!inv){invalid();return;}
+  const first=inv.name.replace(/^(Dr\.?|Prof\.?|Ms\.?|Mrs\.?)\s+/i,'').split(' ')[0];
+  const g=$('#greet');g.hidden=false;g.textContent='Dear '+inv.name+', you are invited.';
+  buildRsvp(inv,first);
+})();
+
+function buildRsvp(inv,first){
+  body.innerHTML=`
+  <p class="sub" id="rsvpSub">${esc(inv.name)}${inv.org?', '+esc(inv.org):''}. Please confirm your participation.</p>
+  <form id="f" class="card" novalidate>
+    <div class="field big"><span class="q">Will you attend DISHA ’27? <span class="req">*</span></span>
+      <div class="opts"><label><input type="radio" name="attend" value="yes"><span>Yes, I’ll be attending</span></label><label><input type="radio" name="attend" value="no"><span>Unable to attend</span></label></div>
+      <p class="err" id="eAttend" hidden>Choose one to continue.</p></div>
+
+    <div id="yes" hidden>
+      <fieldset><legend>Attendance</legend>
+        <div class="field"><label for="phone">Contact number</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><span class="q">Accompanying guests <span class="hint">(if permitted)</span></span><div class="opts" id="guests"></div></div>
+      </fieldset>
+      <fieldset><legend>Food preferences</legend>
+        <div class="field"><span class="q">Food preference <span class="req">*</span></span>
+          <div class="opts" id="food"></div><p class="err" id="eFood" hidden>Choose a food preference.</p></div>
+        <div class="field"><span class="q">Any food allergies?</span><div class="opts" id="allergy"></div>
+          <div class="reveal" id="allergyBox" hidden><label for="allergyText">Please specify</label><input id="allergyText" type="text"></div></div>
+        <div class="field"><label for="diet">Other dietary requirements</label><input id="diet" type="text"></div>
+      </fieldset>
+      <fieldset><legend>Event preferences</legend>
+        <div class="field"><span class="q">Any accessibility or special assistance needs? <span class="hint">(optional)</span></span><div class="opts" id="access"></div>
+          <div class="reveal" id="accessBox" hidden><label for="accessText">Please specify</label><input id="accessText" type="text"></div></div>
+        <div class="field"><span class="q">Would you like updates about upcoming DISHA events?</span><div class="opts" id="updates"></div></div>
+        <div class="field"><label for="source">How did you hear about DISHA ’27?</label>
+          <select id="source"><option>Email invitation</option><option>Social media</option><option>Through an organisation</option><option>Personal invitation</option><option>Other</option></select></div>
+      </fieldset>
+    </div>
+
+    <div id="rest" hidden>
+      <fieldset><legend>Additional information</legend>
+        <div class="field"><label for="notes">Anything else the organising team should know?</label><textarea id="notes"></textarea></div>
+        <div class="field" id="consentWrap"><span class="q">May we use event photographs and videos for promotion?</span><div class="opts" id="consent"></div></div>
+      </fieldset>
+      <div class="submit"><button class="btn solid" type="submit" id="send">Send my response</button><p class="err" id="eSend" hidden></p></div>
+    </div>
+  </form>
+  <div class="panel" id="done" hidden></div>`;
+
+  const opts=(id,name,list,def)=>$('#'+id).innerHTML=list.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}" ${v===def?'checked':''}><span>${l}</span></label>`).join('');
+  opts('guests','guests',[['0','0'],['1','1'],['2','2'],['3','3+']],'0');
+  opts('food','food',['Vegetarian','Non-vegetarian','Vegan','Jain'].map(x=>[x,x]));
+  opts('allergy','allergy',[['no','No'],['yes','Yes']],'no');
+  opts('access','access',[['no','No'],['yes','Yes']],'no');
+  opts('updates','updates',[['yes','Yes'],['no','No']],'yes');
+  opts('consent','consent',[['yes','Yes, I consent'],['no','No, I do not consent']],'yes');
+
+  const f=$('#f'),val=n=>(f.querySelector(`input[name="${n}"]:checked`)||{}).value;
+  const sync=()=>{const a=val('attend');$('#yes').hidden=a!=='yes';$('#rest').hidden=!a;
+    $('#allergyBox').hidden=val('allergy')!=='yes';$('#accessBox').hidden=val('access')!=='yes';
+    $('#send').textContent=a==='no'?'Send my response':'Confirm my attendance';$('#consentWrap').hidden=a==='no';};
+  f.addEventListener('change',sync);
+  $('#phone').value=inv.phone||'';
+
+  const r=inv.rsvp;
+  if(r){prefill(r);showDone(r,false);}
+
+  function prefill(r){
+    const set=(n,v)=>{const el=f.querySelector(`input[name="${n}"][value="${v}"]`);if(el)el.checked=true;};
+    set('attend',r.attending?'yes':'no');set('guests',r.guests||0);if(r.food)set('food',r.food);
+    set('allergy',r.allergy?'yes':'no');$('#allergyText').value=r.allergy||'';
+    set('access',r.access?'yes':'no');$('#accessText').value=r.access||'';
+    $('#diet').value=r.diet||'';set('updates',r.updates===false?'no':'yes');set('consent',r.consent===false?'no':'yes');
+    if(r.source)$('#source').value=r.source;$('#notes').value=r.notes||'';sync();
+  }
+
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const a=val('attend'),yes=a==='yes';
+    $('#eAttend').hidden=!!a;if(!a){$('#eAttend').scrollIntoView({block:'center'});return;}
+    $('#eFood').hidden=!(yes&&!val('food'));if(yes&&!val('food')){$('#eFood').scrollIntoView({block:'center'});return;}
+    const d={attending:yes,guests:yes?+val('guests'):0,food:yes?val('food'):null,
+      allergy:yes&&val('allergy')==='yes'?($('#allergyText').value.trim()||'Yes (unspecified)'):null,
+      diet:yes?$('#diet').value.trim()||null:null,
+      access:yes&&val('access')==='yes'?($('#accessText').value.trim()||'Yes (unspecified)'):null,
+      updates:yes?val('updates')==='yes':false,source:yes?$('#source').value:null,
+      notes:$('#notes').value.trim()||null,consent:yes?val('consent')==='yes':null,phone:yes?$('#phone').value.trim()||null:null};
+    const b=$('#send');b.disabled=true;$('#eSend').hidden=true;
+    try{await DishaData.submitRsvp(token,d);showDone(d,true);}
+    catch(err){$('#eSend').hidden=false;$('#eSend').textContent='We couldn’t save your response. Check your connection and try again.';}
+    b.disabled=false;
+  });
+
+  function showDone(r,scroll){
+    f.hidden=true;const d=$('#done');d.hidden=false;$('#rsvpSub').hidden=true;
+    d.innerHTML=r.attending?`
+      <h3>You’re confirmed, ${esc(first)}</h3>
+      <p>Thank you for being a part of DISHA ’27. Your presence makes this celebration of women’s excellence, leadership and achievements even more meaningful.</p>
+      <ul class="facts details">
+        <li><span>Date</span><span>${esc(EVENT.date)}</span></li>
+        <li><span>Doors open</span><span>${esc(EVENT.doorsOpen)}, please be seated by ${esc(EVENT.start)}</span></li>
+        <li><span>Venue</span><span>${esc(EVENT.venue)}</span></li>
+        <li><span>Guests with you</span><span>${r.guests>=3?'3+':r.guests}</span></li>
+        <li><span>Food</span><span>${esc(r.food)}</span></li>
+      </ul>
+      <iframe title="Map to the college" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(EVENT.mapQuery)}&output=embed"></iframe>
+      <div class="row"><a class="btn solid" href="${mapsUrl}" target="_blank" rel="noopener">Get directions</a><a class="btn" href="/schedule">See the schedule</a><button class="btn" id="chg">Change my response</button></div>`
+    :`<h3>We’ll miss you, ${esc(first)}</h3>
+      <p>Thank you for letting us know. We hope to welcome you at a future DISHA event.</p>
+      <div class="row"><button class="btn" id="chg">Change my response</button></div>`;
+    $('#chg').onclick=()=>{d.hidden=true;f.hidden=false;$('#rsvpSub').hidden=false;window.scrollTo({top:0,behavior:'smooth'});};
+    if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+</script>
+</body>
+</html>

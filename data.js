@@ -21,7 +21,12 @@ const DishaData = (() => {
   const live = !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
   const root = cfg.siteUrl ? cfg.siteUrl.replace(/\/?$/, '/')
     : location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
-  const inviteLink = t => root + '?t=' + t;
+  const inviteLink = t => root + 'invite/' + t;
+  const inviteToken = () => {
+    const m = location.pathname.match(/\/invite\/([^/]+)\/?$/);
+    if (m) return decodeURIComponent(m[1]);
+    return new URLSearchParams(location.search).get('t');
+  };
   const rand = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
 
   /* ---------- Live (Supabase REST, no library needed) ---------- */
@@ -128,5 +133,5 @@ const DishaData = (() => {
     demoLinks: () => load().slice(0, 3).map(i => ({ name: i.name, url: inviteLink(i.token) }))
   };
 
-  return { live, inviteLink, ...(live ? liveApi : demoApi) };
+  return { live, inviteLink, inviteToken, ...(live ? liveApi : demoApi) };
 })();

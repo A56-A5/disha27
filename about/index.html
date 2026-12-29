@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · DISHA ’27 Awards</title>
+<meta name="description" content="DISHA ’27 honours women whose achievements, leadership and contributions shape society. Presented by the Department of Computer Science and Engineering (Data Science), Christ College of Engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="/">DISHA ’27</a>
+  <nav aria-label="Main"><a href="/about" aria-current="page">About</a><a href="/schedule">Schedule</a></nav>
+</div></header>
+
+<main>
+  <div class="pagehead">
+    <div class="wrap">
+      <p class="presents">The Department of Computer Science and Engineering (Data Science) presents</p>
+      <h1>Women in Excellence</h1>
+    </div>
+  </div>
+
+  <section class="sec alt"><div class="wrap">
+    <p class="lead">DISHA ’27 honours women whose work has moved their fields, their communities and the people who follow them. One morning to recognise leadership, hear their stories and carry them forward.</p>
+    <p class="lead">The awards are presented at Christ College of Engineering (Autonomous), Irinjalakuda, by the Department of Computer Science and Engineering (Data Science) together with DELTA, the Data Oriented Thinkers’ Association.</p>
+    <ul class="facts center">
+      <li><span>Date</span><span id="fDate"></span></li>
+      <li><span>Venue</span><span id="fVenue"></span></li>
+      <li><span>Doors open</span><span id="fDoors"></span></li>
+      <li><span>Program</span><span id="fStart"></span></li>
+      <li><span>Entry</span><span>By invitation only</span></li>
+    </ul>
+    <div class="row"><a class="btn" href="/">Home</a><a class="btn solid" href="/schedule">See the schedule</a></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="org">Christ College of Engineering (Autonomous)</p>
+  <p>Department of Computer Science and Engineering (Data Science) · DELTA, Data Oriented Thinkers’ Association</p>
+</div></footer>
+
+<script src="/data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+$('#fDate').textContent=EVENT.date;
+$('#fVenue').textContent='Christ College of Engineering';
+$('#fDoors').textContent=EVENT.doorsOpen;
+$('#fStart').textContent=EVENT.start;
+</script>
+</body>
+</html>
