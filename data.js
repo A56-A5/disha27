@@ -9,7 +9,7 @@ const DISHA_CONFIG = {
 
 const EVENT = {
   name: 'DISHA ’27 Awards',
-  date: 'Date to be announced',
+  date: '16 January 2027',
   doorsOpen: '9:15 AM',
   start: '9:30 AM',
   venue: 'Christ College of Engineering (Autonomous), Irinjalakuda, Thrissur, Kerala',
